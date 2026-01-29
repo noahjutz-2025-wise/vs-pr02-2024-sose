@@ -1,0 +1,22 @@
+syntax = "proto3";
+package com.noahjutz.proto;
+import "google/protobuf/empty.proto";
+option java_multiple_files = true;
+
+message MyMsg {
+  optional string x = 1;
+  repeated google.protobuf.Empty y = 2;
+  MyEnum z = 3;
+}
+
+enum MyEnum {
+  DUMB = 0; SMART = 1;
+}
+
+message MyEnumMsg {
+  MyEnum e = 1;
+}
+
+service MyService {
+  rpc MyRpc(stream MyMsg) returns (stream MyEnumMsg);
+}
